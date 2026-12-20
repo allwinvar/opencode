@@ -28,14 +28,14 @@ jobs:
         run: bun run build --skip-web-ui
 
       - name: SHA256
-        run: sha256sum dist/bun-linux-x64/bin/opencode | tee opencode.sha256
+        run: sha256sum dist/cli-linux-x64/bin/opencode | tee opencode.sha256
 
       - name: Show size
-        run: du -h dist/bun-linux-x64/bin/opencode
+        run: du -h dist/cli-linux-x64/bin/opencode
 
       - uses: actions/upload-artifact@v4
         with:
           name: opencode-linux-x64
           path: |
-            dist/bun-linux-x64/bin/opencode
+            dist/cli-linux-x64/bin/opencode
             opencode.sha256   
