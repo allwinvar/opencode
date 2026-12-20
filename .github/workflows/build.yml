@@ -24,8 +24,8 @@ jobs:
       - run: bun install --frozen-lockfile
 
       - name: Build Linux x64
-        working-directory: packages/opencode
-        run: bun run build --single
+        working-directory: packages/cli
+        run: bun run build --single   
 
       - name: SHA256
         run: |
