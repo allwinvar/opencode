@@ -1,0 +1,35 @@
+# .github/workflows/build.yml
+name: Build OpenCode
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 224ee6e
+          fetch-depth: 1
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - run: bun install --frozen-lockfile
+
+      - name: Build Linux x64
+        working-directory: packages/opencode
+        run: bun run build --single
+
+      - name: SHA256
+        run: |
+          sha256sum dist/bun-linux-x64/bin/opencode | tee opencode.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: opencode-linux-x64
+          path: |
+            dist/bun-linux-x64/bin/opencode
+            opencode.sha256   
