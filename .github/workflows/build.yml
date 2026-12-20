@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 224ee6e
+          ref: 224ee6e2b793f63aec5e52a31f3a96ae7349a738
           fetch-depth: 1
 
       - uses: oven-sh/setup-bun@v2
