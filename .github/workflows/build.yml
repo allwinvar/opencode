@@ -6,7 +6,7 @@ on:
   push:
     branches: [dev]
   pull_request:
-    branches: [dev]   
+    branches: [dev]
 
 jobs:
   build:
@@ -23,13 +23,15 @@ jobs:
 
       - run: bun install --frozen-lockfile
 
-      - name: Build Linux x64
+      - name: Build
         working-directory: packages/cli
-        run: bun run build --single --skip-web-ui   
+        run: bun run build --skip-web-ui
 
       - name: SHA256
-        run: |
-          sha256sum dist/bun-linux-x64/bin/opencode | tee opencode.sha256
+        run: sha256sum dist/bun-linux-x64/bin/opencode | tee opencode.sha256
+
+      - name: Show size
+        run: du -h dist/bun-linux-x64/bin/opencode
 
       - uses: actions/upload-artifact@v4
         with:
